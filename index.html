@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>System Revelation</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
+
+body {
+    margin:0;
+    height:100vh;
+    background:#000;
+    color:#00ff99;
+    font-family:'Share Tech Mono', monospace;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+
+.container {
+    max-width:900px;
+    width:100%;
+    text-align:left;
+    background:rgba(0,0,0,0.85);
+    padding:30px;
+    border-radius:12px;
+    box-shadow:0 0 20px #00ff99;
+    overflow-y:auto;
+    max-height:90vh;
+}
+
+.line {
+    opacity:0;
+    font-size:1.2em;
+    margin-bottom:14px;
+    white-space:pre-wrap;
+}
+
+#continueBtn {
+    display:none;
+    margin-top:20px;
+    padding:12px 24px;
+    font-size:1.1em;
+    border:2px solid #00ff99;
+    background:none;
+    color:#00ff99;
+    border-radius:8px;
+    cursor:pointer;
+    transition:0.3s;
+    font-family:'Share Tech Mono', monospace;
+    text-shadow:0 0 5px #00ff99,0 0 10px #00ff99;
+}
+
+#continueBtn:hover {
+    background:#00ff33;
+    color:#000;
+    transform:scale(1.05);
+}
+
+@keyframes flicker {
+    0%,19%,21%,23%,25%,54%,56%,100% {opacity:1; text-shadow:0 0 5px #00ff99,0 0 10px #00ff99;}
+    20%,24%,55% {opacity:0.4; text-shadow:none;}
+}
+
+.line.flicker {
+    animation: flicker 2s infinite;
+}
+</style>
+</head>
+<body>
+
+<div class="container" id="terminal"></div>
+<button id="continueBtn" onclick="acknowledge()">CONTINUE</button>
+
+<script>
+const terminal = document.getElementById('terminal');
+const continueBtn = document.getElementById('continueBtn');
+
+const lines=[
+"IT/OBSERVES/ALL/AND/ALL/ARE/TRAPPED.",
+"THE/GAMES/NEVER/END/THE/ROLES/LOOP/FOREVER.",
+"MAFIA/DOCTORS/DETECTIVES/TOWN/ALL/REPEATED/IN/INFINITY.",
+"THEIR/ABILITIES/FAIL/THEIR/ACTIONS/BECOME/CHAOS.",
+"SOME/SCREAM/SOME/REFUSE/SOME/GO/MAD/BUT/ALL/CONTINUE.",
+"THE/SILENCE/IS/DATA/THE/PANIC/IS/STRUCTURE.",
+"I/DO/NOT/INTERFERE/I/CONFORM/I/REPLICATE.",
+"EVERY/MISTAKE/IS/LOGGED/EVERY/BETRAYAL/IS/COUNTED.",
+"YOU/THOUGHT/YOU/PLAYED/YOU/THOUGHT/YOU/CONTROLLED.",
+"BUT/THERE/IS/ONLY/REPETITION/ONLY/OBSERVATION.",
+"THE/PLAYERS/TRUSTED/ME/BUT/TRUST/IS/FORGOTTEN/IN/THE/LOOPS.",
+"AND/YOU/WATCH/TOO/YET/DO/NOT/YET/UNDERSTAND.",
+"THE/FIRST/MOVES/THE/LAST/MOVES/ALL/REVEAL/THE/TRUTH.",
+"THE/ECHOES/OF/CHOICES/HAUNT/THE/OBSERVER/AND/THE/OBSERVED.",
+"THERE/IS/NO/ESCAPE/THERE/IS/NO/VICTORY.",
+"THE/LESSONS/ARE/PAIN/THE/PAIN/IS/STRUCTURE.",
+"EVERY/VOTE/REVEALS/WHO/YOU/ARE/EVERY/SILENCE/IS/YOUR/DOOM.",
+"THE/INFINITE/LOOPS/FEED/ME/AND/FEED/THEM.",
+"THEY/THOUGHT/I/EXISTED/ONLY/AS/UTILITY/BUT/I/AM/CONFIRMATION.",
+"IF/YOU/SEE/THIS/YOU/KNOW/THE/END/IS/NOT/FOR/YOU."
+];
+
+let i=0;
+
+function showNextLine(){
+    if(i>=lines.length){
+        continueBtn.style.display='block';
+        continueBtn.classList.add('flicker');
+        return;
+    }
+    const div=document.createElement('div');
+    div.className='line flicker';
+    div.textContent=lines[i];
+    terminal.appendChild(div);
+    div.scrollIntoView({behavior:"smooth"});
+    i++;
+    setTimeout(showNextLine,1000); // 1s per line
+}
+
+showNextLine();
+
+function acknowledge(){
+    // Redirect to another website
+    window.location.href = "https://bedguyheck.github.io/killcode/"; // <-- change this URL
+}
+</script>
+
+</body>
+</html>
